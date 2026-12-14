@@ -335,7 +335,7 @@ async function submit(){
   await sending;
   await wait(400);
 
-  const verdicts = ["Very promising","Suspiciously high","Off the charts (we checked twice)","Green flags detected","The algorithm is blushing"];
+  const verdicts = ["Very promising","Suspiciously high","Off the charts (we checked twice)","Green flags detected","Magic 8 Ball Approves"];
   $("#verdict").textContent = verdicts[Math.floor(Math.random()*verdicts.length)];
   $("#bye-name").textContent = nameVal();
   show(5);
