@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>So you wanna get to know William?</title>
+<meta name="description" content="Three quick questions. Zero awkward small talk.">
+<meta property="og:title" content="So you wanna get to know William?">
+<meta property="og:description" content="Three quick questions. Zero awkward small talk.">
+<meta name="theme-color" content="#fff4ef">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff4ef; --card:#fffdfb; --ink:#3b1d2a; --muted:#8a6472;
+    --rose:#e4476a; --rose-dark:#c9314f; --blush:#ffdfe4; --blush-2:#ffeef1;
+    --line:#f3cdd5; --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    font-family:"DM Sans",system-ui,-apple-system,sans-serif;
+    color:var(--ink); background:var(--bg);
+    background-image:
+      radial-gradient(circle at 15% 10%, #ffe1e7 0, transparent 40%),
+      radial-gradient(circle at 90% 85%, #ffe7d6 0, transparent 45%);
+    min-height:100dvh; display:flex; align-items:center; justify-content:center;
+    padding:20px 16px calc(20px + env(safe-area-inset-bottom));
+    overflow-x:hidden;
+  }
+  /* drifting background hearts */
+  .bg-hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .bg-hearts span{position:absolute;bottom:-40px;font-size:18px;opacity:.0;animation:drift linear infinite}
+  @keyframes drift{
+    0%{transform:translateY(0) rotate(0);opacity:0}
+    10%{opacity:.35}
+    100%{transform:translateY(-110vh) rotate(25deg);opacity:0}
+  }
+
+  main{position:relative;z-index:1;width:100%;max-width:460px}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:0 18px 50px -20px rgba(180,50,80,.35);
+    padding:30px 24px 24px;
+  }
+  .screen{display:none;animation:pop .45s cubic-bezier(.2,.9,.3,1.2)}
+  .screen.active{display:block}
+  @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+
+  .progress{display:flex;gap:6px;justify-content:center;margin-bottom:22px}
+  .progress i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:all .3s}
+  .progress i.on{background:var(--rose);width:22px}
+
+  h1,h2{font-family:"Fraunces",Georgia,serif;font-weight:700;line-height:1.12;margin:0 0 12px;letter-spacing:-.01em}
+  h1{font-size:2.15rem}
+  h2{font-size:1.6rem}
+  h1 em,h2 em{color:var(--rose);font-style:italic}
+  p{line-height:1.5;margin:0 0 14px}
+  .sub{color:var(--muted);font-size:1rem}
+  .tiny{font-size:.82rem;color:var(--muted)}
+  .center{text-align:center}
+  .emoji-hero{font-size:3rem;display:block;text-align:center;margin-bottom:10px;animation:bob 2.6s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+
+  input[type=text],textarea{
+    width:100%; font:inherit; font-size:1.05rem; color:var(--ink);
+    background:var(--blush-2); border:2px solid transparent; border-radius:14px;
+    padding:14px 16px; outline:none; transition:border-color .2s, background .2s;
+  }
+  textarea{resize:vertical;min-height:84px}
+  input[type=text]:focus,textarea:focus{border-color:var(--rose);background:#fff}
+  ::placeholder{color:#c09aa6}
+
+  .options{display:flex;flex-direction:column;gap:10px;margin:6px 0 4px}
+  .opt{
+    display:flex;align-items:center;gap:12px;text-align:left;width:100%;
+    font:inherit;font-size:1rem;color:var(--ink);cursor:pointer;
+    background:#fff;border:2px solid var(--line);border-radius:16px;padding:13px 14px;
+    transition:transform .12s, border-color .2s, background .2s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .opt:hover{border-color:#eaa3b3}
+  .opt:active{transform:scale(.98)}
+  .opt .ico{font-size:1.4rem;flex:none;width:28px;text-align:center}
+  .opt .txt small{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+  .opt .check{
+    margin-left:auto;flex:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--line);
+    display:grid;place-items:center;font-size:.8rem;color:#fff;transition:all .2s;
+  }
+  .opt[aria-pressed=true]{border-color:var(--rose);background:var(--blush-2)}
+  .opt[aria-pressed=true] .check{background:var(--rose);border-color:var(--rose)}
+  .opt[aria-pressed=true] .check::after{content:"♥"}
+
+  .label{font-weight:700;font-size:.9rem;margin:18px 0 8px;color:var(--ink)}
+  .divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.85rem;margin:18px 0 8px}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .actions{display:flex;gap:10px;margin-top:22px;align-items:center}
+  .btn{
+    flex:1;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;
+    border:none;border-radius:999px;padding:15px 22px;color:#fff;background:var(--rose);
+    box-shadow:0 8px 20px -8px rgba(228,71,106,.7);transition:transform .12s, background .2s, opacity .2s;
+  }
+  .btn:hover{background:var(--rose-dark)}
+  .btn:active{transform:scale(.97)}
+  .btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+  .btn.ghost{flex:none;background:transparent;color:var(--muted);box-shadow:none;padding:15px 12px}
+  .btn.ghost:hover{color:var(--ink);background:transparent}
+  .hint{min-height:1.2em;color:var(--rose-dark);font-size:.88rem;margin-top:10px;text-align:center}
+
+  /* loading */
+  .loader{padding:10px 0 4px;text-align:center}
+  .pulse-heart{font-size:3.4rem;display:inline-block;animation:beat 1s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(1)}45%{transform:scale(1.14)}}
+  .steps{list-style:none;padding:0;margin:20px 0 18px;text-align:left}
+  .steps li{display:flex;gap:10px;align-items:center;padding:7px 0;opacity:0;transform:translateY(6px);transition:all .4s;color:var(--muted)}
+  .steps li.show{opacity:1;transform:none}
+  .steps li.done{color:var(--ink)}
+  .steps li .st{width:22px;text-align:center;flex:none}
+  .bar{height:10px;border-radius:99px;background:var(--blush);overflow:hidden}
+  .bar div{height:100%;width:0;background:linear-gradient(90deg,#ff8aa3,var(--rose));border-radius:99px;transition:width .6s ease}
+
+  /* result */
+  .meter{margin:18px 0 6px;background:var(--blush-2);border-radius:16px;padding:14px 16px;text-align:left}
+  .meter b{font-family:"Fraunces",serif;font-size:1.35rem;color:var(--rose)}
+  .confetti{position:fixed;top:-30px;font-size:22px;pointer-events:none;z-index:5;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+
+  .aside{font-style:italic;font-weight:500;font-size:.8em;color:var(--muted)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  footer{text-align:center;margin-top:14px}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    .bg-hearts{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="bg-hearts" aria-hidden="true"></div>
+
+<main>
+  <div class="card">
+    <div class="progress" id="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+    <!-- 0: intro -->
+    <section class="screen active" data-step="0">
+      <span class="emoji-hero" aria-hidden="true">💌</span>
+      <h1 class="center">So you wanna get to know <em>William?</em></h1>
+      <p class="sub center">You've got great judgement, I can already tell.</p>
+      <div class="actions"><button class="btn" data-next>Let's do this</button></div>
+    </section>
+
+    <!-- 1: name -->
+    <section class="screen" data-step="1">
+      <h2>First things first, I gotta know who you are</h2>
+      <p class="sub">What's your name? Or your pseudonym. Either works for me.</p>
+      <input type="text" id="name" maxlength="60" autocomplete="given-name" placeholder="Name or pseudonym">
+      <input type="text" id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="hint" id="hint-1"></div>
+      <div class="actions">
+        <button class="btn ghost" data-back>Back</button>
+        <button class="btn" data-next>Next</button>
+      </div>
+    </section>
+
+    <!-- 2: date -->
+    <section class="screen" data-step="2">
+      <h2><span id="hi-name">Hey you</span>, what a lovely name. <span class="aside">(You should thank your parents.)</span> So what's our first date?</h2>
+      <p class="sub">I'll plan the spot, you pick the vibe. Pick as many as you like.</p>
+      <div class="options" id="dates">
+        <button type="button" class="opt" aria-pressed="false" data-value="Tacos and a walk in the park"><span class="ico">🌮</span><span class="txt">Tacos and a walk in the park</span><span class="check"></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-value="Dive bar drinks and pool (maybe karaoke)"><span class="ico">🎱</span><span class="txt">Dive bar drinks and pool<small>…and karaoke if we're feeling frisky</small></span><span class="check"></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-value="Mini golf"><span class="ico">⛳</span><span class="txt">Mini golf<small>I get the yellow ball</small></span><span class="check"></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-value="Arcade"><span class="ico">🕹️</span><span class="txt">Arcade<small>I'm still saving up tickets for that lava lamp</small></span><span class="check"></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-value="Just coffee, see where it goes"><span class="ico">☕</span><span class="txt">Just coffee and see where it goes</span><span class="check"></span></button>
+      </div>
+      <div id="date-own" hidden>
+        <div class="label">Fair enough, you choose the vibe</div>
+        <input type="text" id="date-text" maxlength="200" placeholder="Your first date idea">
+      </div>
+      <div class="hint" id="hint-2"></div>
+      <div class="actions">
+        <button class="btn ghost" data-back>Back</button>
+        <button class="btn" data-next>Next</button>
+      </div>
+    </section>
+
+    <!-- 3: talk -->
+    <section class="screen" data-step="3">
+      <h2><span id="choice-line">Excellent choice.</span> Now let's skip the <em>small talk.</em></h2>
+      <p class="sub">I like a good yapper. What do you want to talk about?</p>
+      <div class="label">Your call</div>
+      <textarea id="topic-text" maxlength="500" placeholder="I'm down to talk about anything"></textarea>
+      <div class="divider">or if you're not sure</div>
+      <div class="options" id="topics">
+        <button type="button" class="opt" aria-pressed="false" data-value="Dive right into what we're looking for"><span class="ico">🎯</span><span class="txt">Dive right into what we're looking for</span><span class="check"></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-value="Hobbies, interests, how we live our lives"><span class="ico">🎨</span><span class="txt">Hobbies, interests, how we live our lives</span><span class="check"></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-value="Start flirting immediately"><span class="ico">😏</span><span class="txt">Start flirting immediately</span><span class="check"></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-value="Why no one knew about hobbits despite Bree"><span class="ico">🤓</span><span class="txt">Why did no one know about hobbits when Bree was a common travel town with hobbit citizens and visitors?</span><span class="check"></span></button>
+      </div>
+      <div class="hint" id="hint-3"></div>
+      <div class="actions">
+        <button class="btn ghost" data-back>Back</button>
+        <button class="btn" data-next>Send it 💘</button>
+      </div>
+    </section>
+
+    <!-- 4: loading -->
+    <section class="screen" data-step="4">
+      <div class="loader">
+        <span class="pulse-heart" aria-hidden="true">💗</span>
+        <ul class="steps" id="steps" aria-live="polite"></ul>
+        <div class="bar"><div id="bar"></div></div>
+      </div>
+    </section>
+
+    <!-- 5: done -->
+    <section class="screen" data-step="5">
+      <span class="emoji-hero" aria-hidden="true">🥰</span>
+      <h2 class="center">Good news, <em id="bye-name">friend</em>!</h2>
+      <p class="center">Your answers have been hand-delivered, and William is looking forward to your match.</p>
+      <div class="meter">
+        <div class="tiny">Compatibility reading</div>
+        <b id="verdict">Very promising</b>
+        <div class="tiny" style="margin-top:4px">Based on rigorous pseudoscience and social media algorithms.</div>
+      </div>
+      <p class="center" style="margin-top:16px"><strong>Now head back to the app and send him a like.</strong> Ball's in your court.</p>
+    </section>
+  </div>
+  <footer class="tiny">Made with slightly too much free time</footer>
+</main>
+
+<script>
+/* ============ CONFIG ============
+   Paste your Google Apps Script web app URL here (see README.md). */
+const SUBMIT_URL = "";
+/* ================================ */
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const screens = $$(".screen");
+const dots = $$("#progress i");
+let step = 0;
+
+function show(n){
+  step = n;
+  screens.forEach(s => s.classList.toggle("active", +s.dataset.step === n));
+  dots.forEach((d,i) => d.classList.toggle("on", i === n));
+  $("#progress").style.visibility = n >= 4 ? "hidden" : "visible";
+  if (n === 1) setTimeout(() => $("#name").focus(), 250);
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+const picked = id => $$(`#${id} .opt[aria-pressed=true]`).map(b => b.dataset.value);
+const nameVal = () => $("#name").value.trim();
+const dateText = () => $("#date-text").value.trim();
+
+$$(".opt").forEach(b => b.addEventListener("click", () => {
+  b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+  $$(".hint").forEach(h => h.textContent = "");
+}));
+
+const validators = {
+  1: () => nameVal() ? "" : "If you want to be a mystery, you'll have to try harder.",
+  2: () => {
+    if (picked("dates").length || dateText()) return "";
+    const own = $("#date-own");
+    if (own.hidden) { own.hidden = false; setTimeout(() => $("#date-text").focus(), 50); return " "; }
+    return "We can't do nothing, let's try again.";
+  },
+  3: () => (picked("topics").length || $("#topic-text").value.trim()) ? "" : "Okay, I guess we'll talk about the weather… or maybe we can try again.",
+};
+
+$$("[data-next]").forEach(b => b.addEventListener("click", () => {
+  const err = validators[step]?.() || "";
+  const hint = $(`#hint-${step}`);
+  if (hint) hint.textContent = err.trim();
+  if (err) return;
+  if (step === 1) $("#hi-name").textContent = nameVal();
+  if (step === 2) $("#choice-line").textContent = (picked("dates").length + (dateText() ? 1 : 0)) > 1
+    ? "Excellent choices, I like multiple options." : "Excellent choice.";
+  if (step === 3) return submit();
+  show(step + 1);
+}));
+$$("[data-back]").forEach(b => b.addEventListener("click", () => show(step - 1)));
+$("#name").addEventListener("keydown", e => { if (e.key === "Enter") $('[data-step="1"] [data-next]').click(); });
+
+async function send(payload){
+  if (!SUBMIT_URL) { console.info("SUBMIT_URL not set; would send:", payload); return; }
+  const body = JSON.stringify(payload);
+  for (let i = 0; i < 2; i++){
+    try {
+      // text/plain + no-cors avoids a CORS preflight, which Apps Script doesn't handle
+      await fetch(SUBMIT_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body});
+      return;
+    } catch(e){ console.warn("Submit failed, retrying", e); await new Promise(r => setTimeout(r, 800)); }
+  }
+}
+
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+async function submit(){
+  const payload = {
+    name: nameVal(),
+    dates: picked("dates"),
+    dateText: dateText(),
+    topics: picked("topics"),
+    topicText: $("#topic-text").value.trim(),
+    website: $("#website").value, // honeypot
+    userAgent: navigator.userAgent,
+  };
+  show(4);
+  const sending = send(payload);
+
+  const lines = [
+    ["✨","Excellent choices. Noted."],
+    ["🗂️","Entering answers into the database…"],
+    ["🔍","Analyzing compatibility…"],
+    ["🔮","Consulting the stars (and a Magic 8 Ball)…"],
+    ["💘","Results are in…"],
+  ];
+  const ul = $("#steps"); ul.innerHTML = "";
+  for (let i = 0; i < lines.length; i++){
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="st">${lines[i][0]}</span><span></span>`;
+    li.lastChild.textContent = lines[i][1];
+    ul.appendChild(li);
+    requestAnimationFrame(() => li.classList.add("show"));
+    $("#bar").style.width = `${((i+1)/lines.length)*100}%`;
+    await wait(i === 2 ? 1500 : 1050);
+    li.classList.add("done");
+  }
+  await sending;
+  await wait(400);
+
+  const verdicts = ["Very promising","Suspiciously high","Off the charts (we checked twice)","Green flags detected","The algorithm is blushing"];
+  $("#verdict").textContent = verdicts[Math.floor(Math.random()*verdicts.length)];
+  $("#bye-name").textContent = nameVal();
+  show(5);
+  confetti();
+}
+
+function confetti(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const bits = ["💖","💕","✨","💘","🌮","🎱","💌"];
+  for (let i = 0; i < 40; i++){
+    const s = document.createElement("span");
+    s.className = "confetti";
+    s.textContent = bits[i % bits.length];
+    s.style.left = Math.random()*100 + "vw";
+    s.style.animationDuration = 2.4 + Math.random()*2 + "s";
+    s.style.animationDelay = Math.random()*0.8 + "s";
+    s.style.fontSize = 16 + Math.random()*16 + "px";
+    document.body.appendChild(s);
+    s.addEventListener("animationend", () => s.remove());
+  }
+}
+
+// gentle drifting hearts in the background
+(function(){
+  const box = $(".bg-hearts");
+  const hearts = ["♥","♡","💗"];
+  for (let i = 0; i < 14; i++){
+    const s = document.createElement("span");
+    s.textContent = hearts[i % hearts.length];
+    s.style.left = Math.random()*100 + "%";
+    s.style.color = "#e4476a";
+    s.style.fontSize = 12 + Math.random()*16 + "px";
+    s.style.animationDuration = 14 + Math.random()*14 + "s";
+    s.style.animationDelay = -Math.random()*20 + "s";
+    box.appendChild(s);
+  }
+})();
+
+show(0);
+</script>
+</body>
+</html>
