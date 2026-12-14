@@ -310,7 +310,6 @@ async function submit(){
     topics: picked("topics"),
     topicText: $("#topic-text").value.trim(),
     website: $("#website").value, // honeypot
-    userAgent: navigator.userAgent,
   };
   show(4);
   const sending = send(payload);
