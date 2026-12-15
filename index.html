@@ -4,152 +4,146 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>So you wanna get to know William?</title>
-<meta name="description" content="Three quick questions. Zero awkward small talk.">
+<meta name="description" content="A few quick questions. Zero awkward small talk.">
 <meta property="og:title" content="So you wanna get to know William?">
-<meta property="og:description" content="Three quick questions. Zero awkward small talk.">
-<meta name="theme-color" content="#fff4ef">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+<meta property="og:description" content="A few quick questions. Zero awkward small talk.">
+<meta name="theme-color" content="#0e1412">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230e1412'/><text x='50' y='70' font-family='Georgia,serif' font-size='62' font-style='italic' text-anchor='middle' fill='%23f3d35b'>W</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#fff4ef; --card:#fffdfb; --ink:#3b1d2a; --muted:#8a6472;
-    --rose:#e4476a; --rose-dark:#c9314f; --blush:#ffdfe4; --blush-2:#ffeef1;
-    --line:#f3cdd5; --radius:22px;
+    --bg:#0e1412; --card:#161e1b; --field:#111815; --ink:#efeadb; --muted:#a3aaa3; --faint:#6f7a74;
+    --line:#26312c; --yellow:#f3d35b; --green:#7fdca0;
+    --radius:18px;
   }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%}
   body{
-    font-family:"DM Sans",system-ui,-apple-system,sans-serif;
-    color:var(--ink); background:var(--bg);
-    background-image:
-      radial-gradient(circle at 15% 10%, #ffe1e7 0, transparent 40%),
-      radial-gradient(circle at 90% 85%, #ffe7d6 0, transparent 45%);
+    font-family:"Inter",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:radial-gradient(circle at 85% 0%, #f3d35b1c 0, transparent 45%), radial-gradient(circle at 0% 100%, #7fdca01c 0, transparent 50%), var(--bg);
+    background-attachment:fixed;
     min-height:100dvh; display:flex; align-items:center; justify-content:center;
     padding:20px 16px calc(20px + env(safe-area-inset-bottom));
-    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
   }
-  /* drifting background hearts */
-  .bg-hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-  .bg-hearts span{position:absolute;bottom:-40px;font-size:18px;opacity:.0;animation:drift linear infinite}
-  @keyframes drift{
-    0%{transform:translateY(0) rotate(0);opacity:0}
-    10%{opacity:.35}
-    100%{transform:translateY(-110vh) rotate(25deg);opacity:0}
-  }
-
-  main{position:relative;z-index:1;width:100%;max-width:460px}
+  main{width:100%;max-width:440px}
   .card{
     background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-    box-shadow:0 18px 50px -20px rgba(180,50,80,.35);
-    padding:30px 24px 24px;
+    box-shadow:0 30px 60px -30px #000, inset 0 0 0 1px #ffffff08;
+    padding:28px 24px 24px; position:relative; overflow:hidden;
   }
-  .screen{display:none;animation:pop .45s cubic-bezier(.2,.9,.3,1.2)}
+  .screen{display:none;animation:rise .4s ease-out}
   .screen.active{display:block}
-  @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-  .progress{display:flex;gap:6px;justify-content:center;margin-bottom:22px}
-  .progress i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:all .3s}
-  .progress i.on{background:var(--rose);width:22px}
+  .progress{display:flex;gap:5px;margin-bottom:26px}
+  .progress i{flex:1;height:3px;border-radius:2px;background:var(--line);transition:all .3s}
+  .progress i.on{background:var(--yellow);box-shadow:0 0 8px #f3d35b88}
 
-  h1,h2{font-family:"Fraunces",Georgia,serif;font-weight:700;line-height:1.12;margin:0 0 12px;letter-spacing:-.01em}
-  h1{font-size:2.15rem}
-  h2{font-size:1.6rem}
-  h1 em,h2 em{color:var(--rose);font-style:italic}
-  p{line-height:1.5;margin:0 0 14px}
+  h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 12px;letter-spacing:-.01em}
+  h1{font-size:2.8rem}
+  h2{font-size:2rem}
+  h1 em,h2 em{font-style:italic;color:var(--yellow);text-shadow:0 0 18px #f3d35b80, 0 0 2px #f3d35b}
+  p{line-height:1.55;margin:0 0 14px}
   .sub{color:var(--muted);font-size:1rem}
-  .tiny{font-size:.82rem;color:var(--muted)}
-  .center{text-align:center}
-  .emoji-hero{font-size:3rem;display:block;text-align:center;margin-bottom:10px;animation:bob 2.6s ease-in-out infinite}
-  @keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+  .tiny{font-size:.8rem;color:var(--faint)}
+  .kicker{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:14px;font-weight:600;text-shadow:0 0 12px #7fdca066}
 
   input[type=text],textarea{
     width:100%; font:inherit; font-size:1.05rem; color:var(--ink);
-    background:var(--blush-2); border:2px solid transparent; border-radius:14px;
-    padding:14px 16px; outline:none; transition:border-color .2s, background .2s;
+    background:var(--field); border:1px solid var(--line); border-radius:12px;
+    padding:14px 15px; outline:none; transition:border-color .2s, box-shadow .2s;
   }
   textarea{resize:vertical;min-height:84px}
-  input[type=text]:focus,textarea:focus{border-color:var(--rose);background:#fff}
-  ::placeholder{color:#c09aa6}
+  input[type=text]:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #7fdca022, 0 0 16px -4px #7fdca066}
+  ::placeholder{color:var(--faint)}
 
-  .options{display:flex;flex-direction:column;gap:10px;margin:6px 0 4px}
+  .options{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px}
   .opt{
     display:flex;align-items:center;gap:12px;text-align:left;width:100%;
-    font:inherit;font-size:1rem;color:var(--ink);cursor:pointer;
-    background:#fff;border:2px solid var(--line);border-radius:16px;padding:13px 14px;
-    transition:transform .12s, border-color .2s, background .2s;
+    font:inherit;font-size:.98rem;color:var(--ink);cursor:pointer;
+    background:var(--field);border:1px solid var(--line);border-radius:12px;padding:13px 14px;
+    transition:border-color .15s, background .15s, box-shadow .2s, transform .1s;
     -webkit-tap-highlight-color:transparent;
   }
-  .opt:hover{border-color:#eaa3b3}
-  .opt:active{transform:scale(.98)}
-  .opt .ico{font-size:1.4rem;flex:none;width:28px;text-align:center}
-  .opt .txt small{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+  .opt:hover{border-color:#3a4842}
+  .opt:active{transform:scale(.99)}
+  .opt .ico{font-size:1.3rem;flex:none;width:26px;text-align:center}
+  .opt .txt small{display:block;color:var(--muted);font-size:.84rem;margin-top:2px}
   .opt .check{
-    margin-left:auto;flex:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--line);
-    display:grid;place-items:center;font-size:.8rem;color:#fff;transition:all .2s;
+    margin-left:auto;flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid #3a4842;
+    display:grid;place-items:center;transition:all .15s;
   }
-  .opt[aria-pressed=true]{border-color:var(--rose);background:var(--blush-2)}
-  .opt[aria-pressed=true] .check{background:var(--rose);border-color:var(--rose)}
-  .opt[aria-pressed=true] .check::after{content:"♥"}
+  .opt .check svg{width:12px;height:12px;opacity:0;transition:opacity .15s}
+  .opt[aria-pressed=true]{border-color:var(--green);background:#7fdca010;box-shadow:0 0 18px -6px #7fdca0aa}
+  .opt[aria-pressed=true] .check{background:var(--green);border-color:var(--green)}
+  .opt[aria-pressed=true] .check svg{opacity:1}
 
-  .label{font-weight:700;font-size:.9rem;margin:18px 0 8px;color:var(--ink)}
-  .divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.85rem;margin:18px 0 8px}
+  .label{font-weight:500;font-size:.85rem;margin:18px 0 8px;color:var(--ink)}
+  .divider{display:flex;align-items:center;gap:10px;color:var(--faint);font-size:.8rem;margin:18px 0 8px}
   .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
 
-  .actions{display:flex;gap:10px;margin-top:22px;align-items:center}
+  .actions{display:flex;gap:8px;margin-top:22px;align-items:center}
   .btn{
-    flex:1;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;
-    border:none;border-radius:999px;padding:15px 22px;color:#fff;background:var(--rose);
-    box-shadow:0 8px 20px -8px rgba(228,71,106,.7);transition:transform .12s, background .2s, opacity .2s;
+    flex:1;font:inherit;font-weight:600;font-size:1rem;cursor:pointer;
+    border:none;border-radius:12px;padding:15px 20px;color:#14110a;background:var(--yellow);
+    box-shadow:0 0 24px -6px #f3d35bcc;
+    transition:transform .1s, background .2s, box-shadow .2s;
   }
-  .btn:hover{background:var(--rose-dark)}
-  .btn:active{transform:scale(.97)}
-  .btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
-  .btn.ghost{flex:none;background:transparent;color:var(--muted);box-shadow:none;padding:15px 12px}
+  .btn:hover{background:#f7de80;box-shadow:0 0 30px -4px #f3d35bcc}
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{flex:none;background:transparent;color:var(--muted);padding:15px 12px;box-shadow:none}
   .btn.ghost:hover{color:var(--ink);background:transparent}
-  .hint{min-height:1.2em;color:var(--rose-dark);font-size:.88rem;margin-top:10px;text-align:center}
+  .hint{min-height:1.2em;color:var(--yellow);font-size:.86rem;margin-top:10px}
 
   /* loading */
-  .loader{padding:10px 0 4px;text-align:center}
-  .pulse-heart{font-size:3.4rem;display:inline-block;animation:beat 1s ease-in-out infinite}
-  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(1)}45%{transform:scale(1.14)}}
-  .steps{list-style:none;padding:0;margin:20px 0 18px;text-align:left}
-  .steps li{display:flex;gap:10px;align-items:center;padding:7px 0;opacity:0;transform:translateY(6px);transition:all .4s;color:var(--muted)}
+  .steps{list-style:none;padding:0;margin:4px 0 22px;font-size:.98rem}
+  .steps li{display:flex;gap:12px;align-items:center;padding:8px 0;opacity:0;transform:translateY(4px);transition:all .35s;color:var(--muted)}
   .steps li.show{opacity:1;transform:none}
+  .steps li .st{flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);border-top-color:var(--green);animation:spin .8s linear infinite}
   .steps li.done{color:var(--ink)}
-  .steps li .st{width:22px;text-align:center;flex:none}
-  .bar{height:10px;border-radius:99px;background:var(--blush);overflow:hidden}
-  .bar div{height:100%;width:0;background:linear-gradient(90deg,#ff8aa3,var(--rose));border-radius:99px;transition:width .6s ease}
+  .steps li.done .st{animation:none;border-color:var(--green);box-shadow:0 0 10px #7fdca088;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.2 2.2 4.8-4.9' fill='none' stroke='%230e1412' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .bar{height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+  .bar div{height:100%;width:0;background:var(--green);box-shadow:0 0 10px #7fdca0;transition:width .6s ease}
 
   /* result */
-  .meter{margin:18px 0 6px;background:var(--blush-2);border-radius:16px;padding:14px 16px;text-align:left}
-  .meter b{font-family:"Fraunces",serif;font-size:1.35rem;color:var(--rose)}
-  .confetti{position:fixed;top:-30px;font-size:22px;pointer-events:none;z-index:5;animation:fall linear forwards}
-  @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+  .stamp{
+    position:absolute; top:22px; right:18px; transform:rotate(8deg) scale(1.6); opacity:0;
+    border:2px solid var(--green); color:var(--green); border-radius:8px; text-shadow:0 0 10px #7fdca088; box-shadow:0 0 14px -4px #7fdca088;
+    padding:6px 10px; font-weight:600; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; line-height:1.2; text-align:center;
+  }
+  .screen.active .stamp{animation:stamp .45s .35s cubic-bezier(.2,.8,.3,1.3) forwards}
+  @keyframes stamp{to{opacity:1;transform:rotate(8deg) scale(1)}}
+  .done-title{padding-right:96px}
+  .recap{margin:20px 0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+  .recap .tiny{text-transform:uppercase;letter-spacing:.1em;font-size:.7rem;color:var(--green)}
+  .recap dl{margin:10px 0 12px;display:grid;grid-template-columns:auto 1fr;gap:8px 14px}
+  .recap dt{color:var(--faint);font-size:.85rem;padding-top:2px}
+  .recap dd{margin:0;line-height:1.45}
+  .recap b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:1.5rem;color:var(--yellow);text-shadow:0 0 14px #f3d35b70}
 
-  .aside{font-style:italic;font-weight:500;font-size:.8em;color:var(--muted)}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-  footer{text-align:center;margin-top:14px}
+  footer{text-align:center;margin-top:16px}
 
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-    .bg-hearts{display:none}
   }
 </style>
 </head>
 <body>
-<div class="bg-hearts" aria-hidden="true"></div>
-
 <main>
   <div class="card">
     <div class="progress" id="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
     <!-- 0: intro -->
     <section class="screen active" data-step="0">
-      <span class="emoji-hero" aria-hidden="true">💌</span>
-      <h1 class="center">So you wanna get to know <em>William?</em></h1>
-      <p class="sub center">You've got great judgement, I can already tell.</p>
+      <div class="kicker">Break the ice</div>
+      <h1>So you wanna get to know <em>William?</em></h1>
+      <p class="sub">You've got great judgement, I can already tell.</p>
       <div class="actions"><button class="btn" data-next>Let's do this</button></div>
     </section>
 
@@ -166,20 +160,18 @@
       </div>
     </section>
 
-    <!-- 2: date -->
+    <!-- 2: talk -->
     <section class="screen" data-step="2">
-      <h2><span id="hi-name">Hey you</span>, what a lovely name. <span class="aside">(You should thank your parents.)</span> So what's our first date?</h2>
-      <p class="sub">I'll plan the spot, you pick the vibe. Pick as many as you like.</p>
-      <div class="options" id="dates">
-        <button type="button" class="opt" aria-pressed="false" data-value="Tacos and a walk in the park"><span class="ico">🌮</span><span class="txt">Tacos and a walk in the park</span><span class="check"></span></button>
-        <button type="button" class="opt" aria-pressed="false" data-value="Dive bar drinks and pool (maybe karaoke)"><span class="ico">🎱</span><span class="txt">Dive bar drinks and pool<small>…and karaoke if we're feeling frisky</small></span><span class="check"></span></button>
-        <button type="button" class="opt" aria-pressed="false" data-value="Mini golf"><span class="ico">⛳</span><span class="txt">Mini golf<small>I get the yellow ball</small></span><span class="check"></span></button>
-        <button type="button" class="opt" aria-pressed="false" data-value="Arcade"><span class="ico">🕹️</span><span class="txt">Arcade<small>I'm still saving up tickets for that lava lamp</small></span><span class="check"></span></button>
-        <button type="button" class="opt" aria-pressed="false" data-value="Just coffee, see where it goes"><span class="ico">☕</span><span class="txt">Just coffee and see where it goes</span><span class="check"></span></button>
-      </div>
-      <div id="date-own" hidden>
-        <div class="label">Fair enough, you choose the vibe</div>
-        <input type="text" id="date-text" maxlength="200" placeholder="Your first date idea">
+      <h2>Nice to meet you, <em id="hi-name">you</em>. Let's skip the small talk.</h2>
+      <p class="sub">I love a good yapper. What should we talk about first?</p>
+      <div class="label">Your call</div>
+      <textarea id="topic-text" maxlength="500" placeholder="I'm down to talk about anything"></textarea>
+      <div class="divider">or if you're not sure</div>
+      <div class="options" id="topics">
+        <button type="button" class="opt" aria-pressed="false" data-value="Dive right into what we're looking for" data-short="What we're looking for"><span class="ico">🎯</span><span class="txt">Dive right into what we're looking for</span><span class="check"></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-value="Hobbies, interests, how we live our lives" data-short="Hobbies and interests"><span class="ico">🎨</span><span class="txt">Hobbies, interests, how we live our lives</span><span class="check"></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-value="Start flirting immediately"><span class="ico">😏</span><span class="txt">Start flirting immediately</span><span class="check"></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-value="Why no one knew about hobbits despite Bree" data-short="The hobbits of Bree"><span class="ico">🤓</span><span class="txt">Why did no one know about hobbits when Bree was a common travel town with hobbit citizens and visitors?</span><span class="check"></span></button>
       </div>
       <div class="hint" id="hint-2"></div>
       <div class="actions">
@@ -188,46 +180,49 @@
       </div>
     </section>
 
-    <!-- 3: talk -->
+    <!-- 3: date -->
     <section class="screen" data-step="3">
-      <h2><span id="choice-line">Excellent choice.</span> Now let's skip the <em>small talk.</em></h2>
-      <p class="sub">I like a good yapper. What do you want to talk about?</p>
-      <div class="label">Your call</div>
-      <textarea id="topic-text" maxlength="500" placeholder="I'm down to talk about anything"></textarea>
-      <div class="divider">or if you're not sure</div>
-      <div class="options" id="topics">
-        <button type="button" class="opt" aria-pressed="false" data-value="Dive right into what we're looking for"><span class="ico">🎯</span><span class="txt">Dive right into what we're looking for</span><span class="check"></span></button>
-        <button type="button" class="opt" aria-pressed="false" data-value="Hobbies, interests, how we live our lives"><span class="ico">🎨</span><span class="txt">Hobbies, interests, how we live our lives</span><span class="check"></span></button>
-        <button type="button" class="opt" aria-pressed="false" data-value="Start flirting immediately"><span class="ico">😏</span><span class="txt">Start flirting immediately</span><span class="check"></span></button>
-        <button type="button" class="opt" aria-pressed="false" data-value="Why no one knew about hobbits despite Bree"><span class="ico">🤓</span><span class="txt">Why did no one know about hobbits when Bree was a common travel town with hobbit citizens and visitors?</span><span class="check"></span></button>
+      <h2><span id="choice-line">Noted.</span> So, what's our <em>first date?</em></h2>
+      <p class="sub">I'll plan the spot, you pick the vibe. Pick as many as you like.</p>
+      <div class="options" id="dates">
+        <button type="button" class="opt" aria-pressed="false" data-value="Ramen Tatsuya"><span class="ico">🍜</span><span class="txt">Ramen Tatsuya</span><span class="check"></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-value="Dive bar drinks and pool (maybe karaoke)" data-short="Dive bar and pool"><span class="ico">🎱</span><span class="txt">Dive bar drinks and pool<small>…and karaoke if we're feeling frisky</small></span><span class="check"></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-value="Mini golf"><span class="ico">⛳</span><span class="txt">Mini golf<small>I get the yellow ball</small></span><span class="check"></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-value="Arcade"><span class="ico">🕹️</span><span class="txt">Arcade<small>I'm still saving up tickets for that lava lamp</small></span><span class="check"></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-value="Grab coffee, see where it goes" data-short="Coffee"><span class="ico">☕</span><span class="txt">Grab coffee and see where it goes</span><span class="check"></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-value="No date yet, chat first" data-short="Chat first"><span class="ico">💬</span><span class="txt">No date yet, let's chat for a bit first</span><span class="check"></span></button>
+      </div>
+      <div id="date-own" hidden>
+        <div class="label">Fair enough, you choose the vibe</div>
+        <input type="text" id="date-text" maxlength="200" placeholder="Your first date idea">
       </div>
       <div class="hint" id="hint-3"></div>
       <div class="actions">
         <button class="btn ghost" data-back>Back</button>
-        <button class="btn" data-next>Send it 💘</button>
+        <button class="btn" data-next>Send it</button>
       </div>
     </section>
 
     <!-- 4: loading -->
     <section class="screen" data-step="4">
-      <div class="loader">
-        <span class="pulse-heart" aria-hidden="true">💗</span>
-        <ul class="steps" id="steps" aria-live="polite"></ul>
-        <div class="bar"><div id="bar"></div></div>
-      </div>
+      <ul class="steps" id="steps" aria-live="polite"></ul>
+      <div class="bar"><div id="bar"></div></div>
     </section>
 
     <!-- 5: done -->
     <section class="screen" data-step="5">
-      <span class="emoji-hero" aria-hidden="true">🥰</span>
-      <h2 class="center">Good news, <em id="bye-name">friend</em>!</h2>
-      <p class="center">Your answers have been hand-delivered, and William is looking forward to your match.</p>
-      <div class="meter">
-        <div class="tiny">Compatibility reading</div>
-        <b id="verdict">Very promising</b>
-        <div class="tiny" style="margin-top:4px">Based on rigorous pseudoscience and social media algorithms.</div>
+      <div class="stamp" aria-hidden="true">Answers<br>received</div>
+      <h2 class="done-title">Good news, <em id="bye-name">friend</em>.</h2>
+      <p>Your answers have been hand-delivered. I'm looking forward to our match.</p>
+      <div class="recap">
+        <div class="tiny">Here's what I've got</div>
+        <dl>
+          <dt>First date</dt><dd id="recap-date"></dd>
+          <dt>First topic</dt><dd id="recap-topic"></dd>
+        </dl>
+        <b id="recap-close">My Magic 8 Ball approves. Leave the rest to me.</b>
       </div>
-      <p class="center" style="margin-top:16px"><strong>Now head back to the app and send him a like.</strong> Ball's in your court.</p>
+      <p style="margin-top:18px"><strong>Now head back to the app and send me a like, if you haven't yet.</strong></p>
     </section>
   </div>
   <footer class="tiny">Made with slightly too much free time</footer>
@@ -245,11 +240,14 @@ const screens = $$(".screen");
 const dots = $$("#progress i");
 let step = 0;
 
+const CHECK = '<svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="#0e1412" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$$(".opt .check").forEach(c => c.innerHTML = CHECK);
+
 function show(n){
   step = n;
   screens.forEach(s => s.classList.toggle("active", +s.dataset.step === n));
-  dots.forEach((d,i) => d.classList.toggle("on", i === n));
-  $("#progress").style.visibility = n >= 4 ? "hidden" : "visible";
+  dots.forEach((d,i) => d.classList.toggle("on", i <= n));
+  $("#progress").style.display = n >= 4 ? "none" : "flex";
   if (n === 1) setTimeout(() => $("#name").focus(), 250);
   window.scrollTo({top:0, behavior:"smooth"});
 }
@@ -257,21 +255,50 @@ function show(n){
 const picked = id => $$(`#${id} .opt[aria-pressed=true]`).map(b => b.dataset.value);
 const nameVal = () => $("#name").value.trim();
 const dateText = () => $("#date-text").value.trim();
+const topicText = () => $("#topic-text").value.trim();
 
 $$(".opt").forEach(b => b.addEventListener("click", () => {
   b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
   $$(".hint").forEach(h => h.textContent = "");
 }));
 
+// A reply to what they picked on the talk page, shown before "So, what's our first date?"
+const TOPIC_REPLIES = {
+  "Dive right into what we're looking for": "Straight to the point, I like it.",
+  "Hobbies, interests, how we live our lives": "Perfect. Maybe we'll pick up a new one together.",
+  "Start flirting immediately": "Say less.",
+  "Why no one knew about hobbits despite Bree": "Second breakfast is on me.",
+};
+function topicReply(){
+  const picks = picked("topics");
+  const total = picks.length + (topicText() ? 1 : 0);
+  if (total > 1) return "Look at you covering all the bases.";
+  if (topicText()) return "Ooh, going rogue. I like it.";
+  return TOPIC_REPLIES[picks[0]] || "Noted.";
+}
+
+// Plays their answers back on the last screen.
+function labels(id){
+  return $$(`#${id} .opt[aria-pressed=true]`).map(o => `${o.querySelector(".ico").textContent} ${o.dataset.short || o.dataset.value}`);
+}
+function fillRecap(){
+  const dates = labels("dates"); if (dateText()) dates.push(`“${dateText()}”`);
+  const topics = labels("topics"); if (topicText()) topics.push(`“${topicText()}”`);
+  $("#recap-date").textContent = dates.join(", ");
+  $("#recap-topic").textContent = topics.join(", ");
+  const onlyChat = picked("dates").join() === "No date yet, chat first" && !dateText();
+  $("#recap-close").textContent = onlyChat ? "Chat first it is." : "My Magic 8 Ball approves. Leave the rest to me.";
+}
+
 const validators = {
   1: () => nameVal() ? "" : "If you want to be a mystery, you'll have to try harder.",
-  2: () => {
+  2: () => (picked("topics").length || topicText()) ? "" : "Okay, I guess we'll talk about the weather… or maybe we can try again.",
+  3: () => {
     if (picked("dates").length || dateText()) return "";
     const own = $("#date-own");
     if (own.hidden) { own.hidden = false; setTimeout(() => $("#date-text").focus(), 50); return " "; }
     return "We can't do nothing, let's try again.";
   },
-  3: () => (picked("topics").length || $("#topic-text").value.trim()) ? "" : "Okay, I guess we'll talk about the weather… or maybe we can try again.",
 };
 
 $$("[data-next]").forEach(b => b.addEventListener("click", () => {
@@ -280,8 +307,7 @@ $$("[data-next]").forEach(b => b.addEventListener("click", () => {
   if (hint) hint.textContent = err.trim();
   if (err) return;
   if (step === 1) $("#hi-name").textContent = nameVal();
-  if (step === 2) $("#choice-line").textContent = (picked("dates").length + (dateText() ? 1 : 0)) > 1
-    ? "Excellent choices, I like multiple options." : "Excellent choice.";
+  if (step === 2) $("#choice-line").textContent = topicReply();
   if (step === 3) return submit();
   show(step + 1);
 }));
@@ -308,71 +334,36 @@ async function submit(){
     dates: picked("dates"),
     dateText: dateText(),
     topics: picked("topics"),
-    topicText: $("#topic-text").value.trim(),
+    topicText: topicText(),
     website: $("#website").value, // honeypot
   };
   show(4);
   const sending = send(payload);
 
   const lines = [
-    ["✨","Excellent choices. Noted."],
-    ["🗂️","Entering answers into the database…"],
-    ["🔍","Analyzing compatibility…"],
-    ["🔮","Consulting the stars (and a Magic 8 Ball)…"],
-    ["💘","Results are in…"],
+    "Got it.",
+    "Entering answers into the database…",
+    "Putting them on my fridge…",
+    "All set.",
   ];
   const ul = $("#steps"); ul.innerHTML = "";
   for (let i = 0; i < lines.length; i++){
     const li = document.createElement("li");
-    li.innerHTML = `<span class="st">${lines[i][0]}</span><span></span>`;
-    li.lastChild.textContent = lines[i][1];
+    li.innerHTML = '<span class="st"></span><span></span>';
+    li.lastChild.textContent = lines[i];
     ul.appendChild(li);
     requestAnimationFrame(() => li.classList.add("show"));
     $("#bar").style.width = `${((i+1)/lines.length)*100}%`;
-    await wait(i === 2 ? 1500 : 1050);
+    await wait(i === 2 ? 1500 : 1000);
     li.classList.add("done");
   }
   await sending;
   await wait(400);
 
-  const verdicts = ["Very promising","Suspiciously high","Off the charts (we checked twice)","Green flags detected","Magic 8 Ball Approves"];
-  $("#verdict").textContent = verdicts[Math.floor(Math.random()*verdicts.length)];
+  fillRecap();
   $("#bye-name").textContent = nameVal();
   show(5);
-  confetti();
 }
-
-function confetti(){
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const bits = ["💖","💕","✨","💘","🌮","🎱","💌"];
-  for (let i = 0; i < 40; i++){
-    const s = document.createElement("span");
-    s.className = "confetti";
-    s.textContent = bits[i % bits.length];
-    s.style.left = Math.random()*100 + "vw";
-    s.style.animationDuration = 2.4 + Math.random()*2 + "s";
-    s.style.animationDelay = Math.random()*0.8 + "s";
-    s.style.fontSize = 16 + Math.random()*16 + "px";
-    document.body.appendChild(s);
-    s.addEventListener("animationend", () => s.remove());
-  }
-}
-
-// gentle drifting hearts in the background
-(function(){
-  const box = $(".bg-hearts");
-  const hearts = ["♥","♡","💗"];
-  for (let i = 0; i < 14; i++){
-    const s = document.createElement("span");
-    s.textContent = hearts[i % hearts.length];
-    s.style.left = Math.random()*100 + "%";
-    s.style.color = "#e4476a";
-    s.style.fontSize = 12 + Math.random()*16 + "px";
-    s.style.animationDuration = 14 + Math.random()*14 + "s";
-    s.style.animationDelay = -Math.random()*20 + "s";
-    box.appendChild(s);
-  }
-})();
 
 show(0);
 </script>
