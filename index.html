@@ -168,6 +168,7 @@
   .topic .ans > div{overflow:hidden}
   .topic .ans p{margin:0;padding:0 14px 14px 52px;color:var(--muted);font-size:.94rem;line-height:1.5}
   .topic .ans p + p{margin-top:-6px}
+  .closer{font-family:"DM Serif Display",serif;font-size:1.6rem;line-height:1.15;color:var(--yellow);text-shadow:0 0 14px #f3d35b70;margin:6px 0 0}
   footer{text-align:center;margin-top:16px}
 
   @media (prefers-reduced-motion: reduce){
@@ -249,18 +250,18 @@
 
     <!-- 4: done -->
     <section class="screen" data-step="4">
-      <div class="stamp" aria-hidden="true">Tentatively<br>booked</div>
-      <h2 class="done-title">It's a date, <em id="bye-name">friend</em>.</h2>
-      <p>Your plans have been hand-delivered.</p>
+      <div class="stamp" aria-hidden="true">Pending<br>your like</div>
+      <h2 class="done-title">Pencilled in, <em id="bye-name">friend</em>.</h2>
+      <p>Your picks have been hand-delivered.</p>
       <div class="recap">
-        <div class="tiny">The plan</div>
+        <div class="tiny">Here's what I've got</div>
         <dl>
           <dt>📍 Where</dt><dd id="recap-date"></dd>
           <dt id="dt-text">✍️ Noted</dt><dd id="recap-text"></dd>
         </dl>
-        <b>I like our odds.</b>
       </div>
-      <p style="margin-top:18px"><strong>Now head back to Hinge and send me a like, if you haven't yet.</strong></p>
+      <p style="margin-top:18px"><strong>Head back to Hinge and send me a like, if you haven't yet.</strong></p>
+      <p class="closer">I'll take it from there.</p>
     </section>
   </div>
   <footer class="tiny">Made with slightly too much free time</footer>
