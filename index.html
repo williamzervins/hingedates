@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>So you wanna get to know William?</title>
-<meta name="description" content="A few quick questions. Zero awkward small talk.">
+<meta name="description" content="Let's plan our first date. Hypothetically.">
 <meta property="og:title" content="So you wanna get to know William?">
-<meta property="og:description" content="A few quick questions. Zero awkward small talk.">
+<meta property="og:description" content="Let's plan our first date. Hypothetically.">
 <meta name="theme-color" content="#0e1412">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230e1412'/><text x='50' y='70' font-family='Georgia,serif' font-size='62' font-style='italic' text-anchor='middle' fill='%23f3d35b'>W</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -135,6 +135,39 @@
   .trust-box p{margin:0;color:var(--muted);line-height:1.5}
   .trust-box p+p{margin-top:8px}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+  .group-label{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green);font-weight:600;margin:18px 0 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;
+    background:var(--field);border:1px solid var(--line);border-radius:999px;padding:8px 12px;
+    transition:border-color .15s, background .15s, box-shadow .2s, transform .1s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .chip:hover{border-color:#3a4842}
+  .chip:active{transform:scale(.97)}
+  .chip[aria-pressed=true]{border-color:var(--green);background:#7fdca02e;color:#d9f7e4;box-shadow:0 0 14px -4px #7fdca0cc}
+  .trust.top{margin:0 0 18px}
+  #date-text{min-height:56px}
+  .trust.top summary{text-align:left}
+  h1{font-size:2.5rem}
+  .recap dd:empty, .recap dt.hide, .recap dd.hide{display:none}
+  .topics{display:flex;flex-direction:column;gap:8px;margin:8px 0 4px}
+  .topic{background:var(--field);border:1px solid var(--line);border-radius:12px;transition:border-color .15s, box-shadow .2s, background .15s}
+  .topic.open{border-color:var(--green);background:#7fdca00c;box-shadow:0 0 18px -8px #7fdca0aa}
+  .topic > button{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    font:inherit;font-size:.98rem;color:var(--ink);cursor:pointer;background:none;border:none;padding:13px 14px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .topic .ico{font-size:1.3rem;flex:none;width:26px;text-align:center}
+  .topic .plus{margin-left:auto;flex:none;color:var(--faint);font-size:1.3rem;line-height:1;transition:transform .2s, color .2s}
+  .topic.open .plus{transform:rotate(45deg);color:var(--green)}
+  .topic .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+  .topic.open .ans{grid-template-rows:1fr}
+  .topic .ans > div{overflow:hidden}
+  .topic .ans p{margin:0;padding:0 14px 14px 52px;color:var(--muted);font-size:.94rem;line-height:1.5}
+  .topic .ans p + p{margin-top:-6px}
   footer{text-align:center;margin-top:16px}
 
   @media (prefers-reduced-motion: reduce){
@@ -145,36 +178,47 @@
 <body>
 <main>
   <div class="card">
-    <div class="progress" id="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="progress" id="progress" aria-hidden="true"><i></i><i></i><i></i></div>
 
-    <!-- 0: intro -->
+    <!-- 0: about me -->
     <section class="screen active" data-step="0">
       <div class="kicker">Break the ice</div>
       <h1>So you wanna get to know <em>William?</em></h1>
-      <p class="sub">You've got great judgement, I can already tell.</p>
-      <p class="explainer">A few taps and 60 seconds of your time.</p>
-      <div class="actions"><button class="btn" data-next>Let's do this</button></div>
+      <p class="sub">Tap anything you're curious about.</p>
+      <div class="topics" id="topics">
+        <div class="topic"><button type="button" aria-expanded="false" data-topic="What I'm looking for"><span class="ico">🎯</span><span>What I'm looking for</span><span class="plus">+</span></button>
+          <div class="ans"><div><p>Something serious, eventually. But dates are fun, and I love meeting new people along the way. I'm drawn to people who are kind, playful and grounded, and just as happy going out as staying in and vegging.</p></div></div></div>
+        <div class="topic"><button type="button" aria-expanded="false" data-topic="What I do for fun"><span class="ico">🎨</span><span>What I do for fun</span><span class="plus">+</span></button>
+          <div class="ans"><div><p>I play competitive darts (yes, tournaments, yes, it's a real sport). I like to travel as much as possible, anything from a weekend trip to two weeks overseas. And I'm a big nerd. The list is too long to fit here.</p></div></div></div>
+        <div class="topic"><button type="button" aria-expanded="false" data-topic="My ideal weekend"><span class="ico">🛋️</span><span>My ideal weekend</span><span class="plus">+</span></button>
+          <div class="ans"><div><p><strong>Saturday:</strong> no alarm, espresso, some music, then out for the day. At night, a show, restaurant or bar.</p><p><strong>Sunday:</strong> <em>definitely</em> no alarm. If it was an early night, could do brunch and some errands. If it wasn't an early night, takeout and watch a movie, show or football. Then cook dinner and mentally prep for Monday.</p></div></div></div>
+        <div class="topic"><button type="button" aria-expanded="false" data-topic="My go-to karaoke song"><span class="ico">🎤</span><span>My go-to karaoke song</span><span class="plus">+</span></button>
+          <div class="ans"><div><p>Teenage Dirtbag or War Pigs. But those are just the warm ups.</p></div></div></div>
+        <div class="topic"><button type="button" aria-expanded="false" data-topic="My LOTR hot take"><span class="ico">🤓</span><span>My LOTR hot take</span><span class="plus">+</span></button>
+          <div class="ans"><div><p>Sauron somehow never heard of hobbits. Bree is a major travel town, hobbits literally live there, everyone knows about elves and dwarves… and the Dark Lord missed an entire species? Hmm.</p></div></div></div>
+      </div>
+      <div class="actions"><button class="btn" data-next>Plan a date?</button></div>
       <details class="trust">
         <summary>🔒 <u>What's this about?</u></summary>
         <div class="trust-box">
-          <p>Too many good matches end at “hey, how's your week?” Three quick questions and your Hinge name, and we skip straight to the good stuff.</p>
+          <p>Too many good matches end at “hey, how's your week?” Get to know me a little, pick a date, tell me your Hinge name, and we skip straight to the good stuff.</p>
           <p>Just a cute icebreaker. No sign-up, no email, no cookies. Your answers go straight to me, and only me.</p>
         </div>
       </details>
     </section>
 
-    <!-- 1: what they want to know about William -->
+    <!-- 1: date -->
     <section class="screen" data-step="1">
-      <h2>What do you want to know about <em>William?</em></h2>
-      <p class="sub">Anything goes. Pick as many as you like.</p>
-      <div class="options" id="ask">
-        <button type="button" class="opt" aria-pressed="false" data-value="What he's looking for"><span class="ico">🎯</span><span class="txt">What he's looking for</span><span class="check"></span></button>
-        <button type="button" class="opt" aria-pressed="false" data-value="His hobbies and interests"><span class="ico">🎨</span><span class="txt">His hobbies and interests</span><span class="check"></span></button>
-        <button type="button" class="opt" aria-pressed="false" data-value="His go-to karaoke song" data-short="His go-to karaoke song"><span class="ico">🎤</span><span class="txt">His go-to karaoke song</span><span class="check"></span></button>
-        <button type="button" class="opt" aria-pressed="false" data-value="His Lord of the Rings hot take" data-short="His LOTR hot take"><span class="ico">🤓</span><span class="txt">His Lord of the Rings hot take</span><span class="check"></span></button>
+      <h2>First date, <em>hypothetically.</em></h2>
+      <p class="sub">You pick the vibe and I'll make the plans. Pick as many as you like.</p>
+      <div class="options" id="dates">
+        <button type="button" class="opt" aria-pressed="false" data-value="Ramen"><span class="ico">🍜</span><span class="txt">Ramen</span><span class="check"></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-value="Dive bar drinks and pool (maybe karaoke)" data-short="Dive bar and pool"><span class="ico">🎱</span><span class="txt">Dive bar drinks and pool<small>…and karaoke if we're feeling frisky</small></span><span class="check"></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-value="Mini golf"><span class="ico">⛳</span><span class="txt">Mini golf<small>I get the yellow ball</small></span><span class="check"></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-value="Grab coffee, see where it goes" data-short="Coffee"><span class="ico">☕</span><span class="txt">Grab coffee and see where it goes</span><span class="check"></span></button>
       </div>
-      <div class="divider">or ask your own</div>
-      <textarea id="ask-text" maxlength="500" placeholder="Ask me anything"></textarea>
+      <div class="divider">or pick your own</div>
+      <textarea id="date-text" maxlength="300" placeholder="Choose your own adventure…"></textarea>
       <div class="hint" id="hint-1"></div>
       <div class="actions">
         <button class="btn ghost" data-back>Back</button>
@@ -182,77 +226,39 @@
       </div>
     </section>
 
-    <!-- 2: what they want William to know -->
+    <!-- 2: name -->
     <section class="screen" data-step="2">
-      <h2><span id="ask-reply">Noted.</span> Now, what do you want William to know about <em>you?</em></h2>
-      <p class="sub">I love a good yapper. Pick as many as you like.</p>
-      <div class="options" id="about">
-        <button type="button" class="opt" aria-pressed="false" data-value="What I'm looking for"><span class="ico">🎯</span><span class="txt">What I'm looking for</span><span class="check"></span></button>
-        <button type="button" class="opt" aria-pressed="false" data-value="My hobbies and interests"><span class="ico">🎨</span><span class="txt">My hobbies and interests</span><span class="check"></span></button>
-        <button type="button" class="opt" aria-pressed="false" data-value="My ideal weekend" data-short="My ideal weekend"><span class="ico">🛋️</span><span class="txt">My ideal weekend</span><span class="check"></span></button>
-        <button type="button" class="opt" aria-pressed="false" data-value="My go-to karaoke song" data-short="My go-to karaoke song"><span class="ico">🎤</span><span class="txt">My go-to karaoke song</span><span class="check"></span></button>
-      </div>
-      <div class="divider">or tell me yourself</div>
-      <textarea id="about-text" maxlength="500" placeholder="Tell me something"></textarea>
-      <div class="hint" id="hint-2"></div>
-      <div class="actions">
-        <button class="btn ghost" data-back>Back</button>
-        <button class="btn" data-next>Next</button>
-      </div>
-    </section>
-
-    <!-- 3: date -->
-    <section class="screen" data-step="3">
-      <h2>Hypothetically, if we went out… what sounds <em>fun?</em></h2>
-      <p class="sub">I'll plan the spot, you pick the vibe. Pick as many as you like.</p>
-      <div class="options" id="dates">
-        <button type="button" class="opt" aria-pressed="false" data-value="Ramen Tatsuya"><span class="ico">🍜</span><span class="txt">Ramen Tatsuya</span><span class="check"></span></button>
-        <button type="button" class="opt" aria-pressed="false" data-value="Dive bar drinks and pool (maybe karaoke)" data-short="Dive bar and pool"><span class="ico">🎱</span><span class="txt">Dive bar drinks and pool<small>…and karaoke if we're feeling frisky</small></span><span class="check"></span></button>
-        <button type="button" class="opt" aria-pressed="false" data-value="Mini golf"><span class="ico">⛳</span><span class="txt">Mini golf<small>I get the yellow ball</small></span><span class="check"></span></button>
-        <button type="button" class="opt" aria-pressed="false" data-value="Arcade"><span class="ico">🕹️</span><span class="txt">Arcade<small>I'm still saving up tickets for that lava lamp</small></span><span class="check"></span></button>
-        <button type="button" class="opt" aria-pressed="false" data-value="Grab coffee, see where it goes" data-short="Coffee"><span class="ico">☕</span><span class="txt">Grab coffee and see where it goes</span><span class="check"></span></button>
-      </div>
-      <div class="divider">or pick your own</div>
-      <textarea id="date-text" maxlength="300" placeholder="Choose your own adventure…"></textarea>
-      <div class="hint" id="hint-3"></div>
-      <div class="actions">
-        <button class="btn ghost" data-back>Back</button>
-        <button class="btn" data-next>Next</button>
-      </div>
-    </section>
-
-    <!-- 4: name -->
-    <section class="screen" data-step="4">
-      <h2>Last thing: what's your name on <em>Hinge?</em></h2>
+      <h2>What's your Hinge <em>name?</em></h2>
       <p class="sub">So I know it's you when your like comes in.</p>
       <input type="text" id="name" maxlength="60" autocomplete="given-name" placeholder="Your name on Hinge">
       <input type="text" id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="hint" id="hint-4"></div>
+      <div class="label" style="margin-top:20px">Anything I should know before we go? <span style="color:var(--faint);font-weight:400">(optional)</span></div>
+      <textarea id="note" maxlength="500" placeholder="Allergies, dealbreakers, hot takes…"></textarea>
+      <div class="hint" id="hint-2"></div>
       <div class="actions">
         <button class="btn ghost" data-back>Back</button>
         <button class="btn" data-next>Send it</button>
       </div>
     </section>
 
-    <!-- 5: loading -->
-    <section class="screen" data-step="5">
+    <!-- 3: loading -->
+    <section class="screen" data-step="3">
       <ul class="steps" id="steps" aria-live="polite"></ul>
       <div class="bar"><div id="bar"></div></div>
     </section>
 
-    <!-- 6: done -->
-    <section class="screen" data-step="6">
-      <div class="stamp" aria-hidden="true">Answers<br>received</div>
-      <h2 class="done-title">Good news, <em id="bye-name">friend</em>.</h2>
-      <p>Your answers have been hand-delivered.</p>
+    <!-- 4: done -->
+    <section class="screen" data-step="4">
+      <div class="stamp" aria-hidden="true">Tentatively<br>booked</div>
+      <h2 class="done-title">It's a date, <em id="bye-name">friend</em>.</h2>
+      <p>Your plans have been hand-delivered.</p>
       <div class="recap">
-        <div class="tiny">Here's what I've got</div>
+        <div class="tiny">The plan</div>
         <dl>
-          <dt>You asked</dt><dd id="recap-ask"></dd>
-          <dt>About you</dt><dd id="recap-about"></dd>
-          <dt>Date vibe</dt><dd id="recap-date"></dd>
+          <dt>📍 Where</dt><dd id="recap-date"></dd>
+          <dt id="dt-text">✍️ Noted</dt><dd id="recap-text"></dd>
         </dl>
-        <b id="recap-close">I like our odds.</b>
+        <b>I like our odds.</b>
       </div>
       <p style="margin-top:18px"><strong>Now head back to Hinge and send me a like, if you haven't yet.</strong></p>
     </section>
@@ -270,7 +276,7 @@ const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const screens = $$(".screen");
 const dots = $$("#progress i");
-const LAST_QUESTION = 4;
+const LAST_QUESTION = 2;
 let step = 0;
 
 const CHECK = '<svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="#0e1412" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -280,7 +286,7 @@ $$(".opt .check").forEach(c => c.innerHTML = CHECK);
    Each visit gets a random ID (nothing personal). As the visitor moves through the
    screens, the furthest step they reach is sent to the "Funnel" tab of the sheet. */
 const VISIT_ID = Math.random().toString(36).slice(2, 8).toUpperCase();
-const STEP_NAMES = ["1 Opened", "2 Started", "3 Asked about William", "4 Shared about themselves", "5 Picked a date vibe", "6 Finished"];
+const STEP_NAMES = ["1 Opened", "2 Read about me", "3 Wants to plan a date", "4 Picked a date", "5 Finished"];
 let furthest = -1;
 function track(i){
   if (i <= furthest || !SUBMIT_URL) return;
@@ -298,66 +304,67 @@ function show(n){
   screens.forEach(s => s.classList.toggle("active", +s.dataset.step === n));
   dots.forEach((d,i) => d.classList.toggle("on", i <= n));
   $("#progress").style.display = n > LAST_QUESTION ? "none" : "flex";
-  if (n === 4) setTimeout(() => $("#name").focus(), 250);
+  if (n === 2) setTimeout(() => $("#name").focus(), 250);
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
-const picked = id => $$(`#${id} .opt[aria-pressed=true]`).map(b => b.dataset.value);
+const pressed = id => $$(`#${id} [aria-pressed=true]`);
+const picked = id => pressed(id).map(b => b.dataset.value);
 const val = id => $(`#${id}`).value.trim();
+const clearHints = () => $$(".hint").forEach(h => h.textContent = "");
 
 $$(".opt").forEach(b => b.addEventListener("click", () => {
   b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
-  $$(".hint").forEach(h => h.textContent = "");
+  clearHints();
+}));
+$$("input, textarea").forEach(f => f.addEventListener("input", clearHints));
+
+// About me: tap a topic to reveal the answer (one open at a time).
+// Each topic is logged once per visit, so you can see what people are curious about.
+const opened = new Set();
+$$(".topic > button").forEach(b => b.addEventListener("click", () => {
+  const box = b.parentElement, open = !box.classList.contains("open");
+  $$(".topic").forEach(t => { t.classList.remove("open"); t.firstElementChild.setAttribute("aria-expanded", "false"); });
+  if (!open) return;
+  box.classList.add("open");
+  b.setAttribute("aria-expanded", "true");
+  const topic = b.dataset.topic;
+  if (!opened.has(topic)){
+    opened.add(topic);
+    track(1);
+    if (SUBMIT_URL) post({type: "topic", visit: VISIT_ID, topic});
+  }
 }));
 
-$$("input, textarea").forEach(f => f.addEventListener("input", () => $$(".hint").forEach(h => h.textContent = "")));
-
-// A reply to what they want to know, shown at the top of the next screen.
-const ASK_REPLIES = {
-  "What he's looking for": "Straight to the point, I like it.",
-  "His hobbies and interests": "Perfect. Maybe we'll pick up a new one together.",
-  "His go-to karaoke song": "I'll need a drink before I sing it.",
-  "His Lord of the Rings hot take": "Second breakfast is on me.",
-};
-function askReply(){
-  const picks = picked("ask");
-  const total = picks.length + (val("ask-text") ? 1 : 0);
-  if (total > 1) return "Look at you covering all the bases.";
-  if (val("ask-text")) return "Ooh, going rogue. I like it.";
-  return ASK_REPLIES[picks[0]] || "Noted.";
-}
-
 // Plays their answers back on the last screen.
-function labels(id, textId){
-  const out = $$(`#${id} .opt[aria-pressed=true]`).map(o => `${o.querySelector(".ico").textContent} ${o.dataset.short || o.dataset.value}`);
-  if (textId && val(textId)) out.push(`“${val(textId)}”`);
-  return out.join(", ");
+function setRow(ddId, dtId, text){
+  $(`#${ddId}`).textContent = text;
+  $(`#${ddId}`).classList.toggle("hide", !text);
+  if (dtId) $(`#${dtId}`).classList.toggle("hide", !text);
 }
 function fillRecap(){
-  $("#recap-ask").textContent = labels("ask", "ask-text");
-  $("#recap-about").textContent = labels("about", "about-text");
-  $("#recap-date").textContent = labels("dates", "date-text");
+  const where = pressed("dates").map(o => `${o.querySelector(".ico").textContent} ${o.dataset.short || o.dataset.value}`);
+  if (val("date-text")) where.push(`“${val("date-text")}”`);
+  setRow("recap-date", null, where.join(", "));
+  setRow("recap-text", "dt-text", val("note") ? `“${val("note")}”` : "");
 }
 
 const validators = {
-  1: () => (picked("ask").length || val("ask-text")) ? "" : "Okay, I guess we'll talk about the weather… or maybe we can try again.",
-  2: () => (picked("about").length || val("about-text")) ? "" : "Tell me one thing. Even a small one counts.",
-  3: () => (picked("dates").length || val("date-text")) ? "" : "We can't do nothing, let's try again.",
-  4: () => val("name") ? "" : "If you want to be a mystery, you'll have to try harder.",
+  1: () => (picked("dates").length || val("date-text")) ? "" : "We can't do nothing, let's try again.",
+  2: () => val("name") ? "" : "If you want to be a mystery, you'll have to try harder.",
 };
 
 $$("[data-next]").forEach(b => b.addEventListener("click", () => {
   const err = validators[step]?.() || "";
   const hint = $(`#hint-${step}`);
-  if (hint) hint.textContent = err.trim();
+  if (hint) hint.textContent = err;
   if (err) return;
-  if (step === 1) $("#ask-reply").textContent = askReply();
-  track(step + 1);
+  track(step + 2);
   if (step === LAST_QUESTION) return submit();
   show(step + 1);
 }));
 $$("[data-back]").forEach(b => b.addEventListener("click", () => show(step - 1)));
-$("#name").addEventListener("keydown", e => { if (e.key === "Enter") $('[data-step="4"] [data-next]').click(); });
+$("#name").addEventListener("keydown", e => { if (e.key === "Enter") $('[data-step="2"] [data-next]').click(); });
 
 async function send(payload){
   if (!SUBMIT_URL) { console.info("SUBMIT_URL not set; would send:", payload); return; }
@@ -374,21 +381,20 @@ async function submit(){
     type: "submit",
     visit: VISIT_ID,
     name: val("name"),
-    ask: picked("ask"),
-    askText: val("ask-text"),
-    about: picked("about"),
-    aboutText: val("about-text"),
+    ask: [],
+    askText: "",
+    about: [],
+    aboutText: val("note"),
     dates: picked("dates"),
     dateText: val("date-text"),
     website: $("#website").value, // honeypot
   };
-  show(5);
+  show(3);
   const sending = send(payload);
 
   const lines = [
-    "Got it.",
+    "Checking my calendar… (wide open)",
     "Sending to William…",
-    "Putting them on the fridge…",
     "All set.",
   ];
   const ul = $("#steps"); ul.innerHTML = "";
@@ -399,7 +405,7 @@ async function submit(){
     ul.appendChild(li);
     requestAnimationFrame(() => li.classList.add("show"));
     $("#bar").style.width = `${((i+1)/lines.length)*100}%`;
-    await wait(i === 2 ? 1400 : 1000);
+    await wait(i === 0 ? 1400 : 1000);
     li.classList.add("done");
   }
   await sending;
@@ -407,12 +413,14 @@ async function submit(){
 
   fillRecap();
   $("#bye-name").textContent = val("name");
-  show(6);
+  show(4);
 }
 
 show(0);
 track(0);
 </script>
+
+
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a5207ac77ce465984b7ec71dc1158d2"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
